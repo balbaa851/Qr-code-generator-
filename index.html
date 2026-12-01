@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>QR Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#eef0ff;--bg2:#fdeefe;--txt:#17172e;--mut:#5d5d80;--glass:rgba(255,255,255,.62);--bd:rgba(80,70,160,.16);--in:rgba(255,255,255,.8);--b1:#a78bfa;--b2:#67e8f9;--b3:#f9a8d4;--sh:0 20px 60px rgba(90,70,200,.18)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#080818;--bg2:#1a0b3a;--txt:#f4f4ff;--mut:#a3a3c8;--glass:rgba(255,255,255,.06);--bd:rgba(255,255,255,.13);--in:rgba(255,255,255,.07);--b1:#7c3aed;--b2:#0891b2;--b3:#db2777;--sh:0 20px 60px rgba(0,0,0,.45)}}
+:root[data-theme="dark"]{--bg1:#080818;--bg2:#1a0b3a;--txt:#f4f4ff;--mut:#a3a3c8;--glass:rgba(255,255,255,.06);--bd:rgba(255,255,255,.13);--in:rgba(255,255,255,.07);--b1:#7c3aed;--b2:#0891b2;--b3:#db2777;--sh:0 20px 60px rgba(0,0,0,.45)}
+*{box-sizing:border-box}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--txt);background:linear-gradient(135deg,var(--bg1),var(--bg2));background-attachment:fixed;overflow-x:hidden;position:relative}
+.blob{position:fixed;border-radius:50%;filter:blur(90px);opacity:.55;z-index:0;animation:fl 18s ease-in-out infinite alternate;pointer-events:none}
+.b1{width:420px;height:420px;background:var(--b1);top:-120px;left:-100px}
+.b2{width:380px;height:380px;background:var(--b2);bottom:-120px;right:-80px;animation-delay:-6s}
+.b3{width:300px;height:300px;background:var(--b3);top:40%;left:55%;animation-delay:-11s;opacity:.35}
+@keyframes fl{to{transform:translate(60px,40px) scale(1.15)}}
+@media (prefers-reduced-motion:reduce){.blob{animation:none}}
+.wrap{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:36px 18px 60px}
+header{text-align:center;margin-bottom:30px}
+.badge{display:inline-block;padding:6px 14px;border:1px solid var(--bd);background:var(--glass);backdrop-filter:blur(12px);border-radius:99px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+h1{font-size:clamp(32px,6vw,56px);line-height:1.05;margin:16px 0 10px;font-weight:800;letter-spacing:-.03em;background:linear-gradient(90deg,#8b5cf6,#06b6d4,#ec4899);-webkit-background-clip:text;background-clip:text;color:transparent}
+header p{margin:0 auto;max-width:520px;color:var(--mut);font-size:16px;line-height:1.55}
+.home{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:960px;margin:0 auto}
+@media (max-width:760px){.home{grid-template-columns:1fr}}
+.opt{all:unset;box-sizing:border-box;cursor:pointer;display:block;padding:28px 24px;border-radius:26px;background:var(--glass);border:1px solid var(--bd);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:var(--sh);transition:.25s}
+.opt:hover,.opt:focus-visible{transform:translateY(-6px);border-color:#8b5cf6}
+.opt .ic{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;font-size:28px;margin-bottom:18px;color:#fff}
+.opt h2{margin:0 0 8px;font-size:20px;font-weight:700}
+.opt p{margin:0;color:var(--mut);font-size:14px;line-height:1.55}
+.opt .go{display:block;margin-top:18px;font-weight:700;font-size:14px;color:#8b5cf6}
+.back{all:unset;cursor:pointer;display:inline-block;margin-bottom:18px;padding:9px 16px;border-radius:99px;border:1px solid var(--bd);background:var(--glass);font-size:14px;font-weight:600}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+@media (max-width:860px){.grid{grid-template-columns:1fr}}
+.panel{background:var(--glass);border:1px solid var(--bd);border-radius:24px;padding:22px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:var(--sh)}
+.panel h2{margin:0 0 4px;font-size:18px;font-weight:700}
+.sub{margin:0 0 6px;font-size:13px;color:var(--mut)}
+label{display:block;font-size:12px;font-weight:600;color:var(--mut);margin:14px 0 6px}
+input,textarea,select{width:100%;padding:12px 14px;border-radius:14px;border:1px solid var(--bd);background:var(--in);color:var(--txt);font:inherit;font-size:15px;outline:none;transition:.2s}
+select option{color:#111}
+textarea{resize:vertical;min-height:70px}
+input:focus,textarea:focus,select:focus{border-color:#8b5cf6;box-shadow:0 0 0 4px rgba(139,92,246,.2)}
+::placeholder{color:var(--mut);opacity:.7}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:480px){.row{grid-template-columns:1fr}}
+.sw{display:flex;gap:10px;flex-wrap:wrap}
+.sw button{width:34px;height:34px;border-radius:50%;border:3px solid transparent;cursor:pointer;outline:2px solid transparent;transition:.2s}
+.sw button.on{outline-color:var(--txt);transform:scale(1.1)}
+.chk{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:14px;color:var(--txt);font-weight:500}
+.chk input{width:18px;height:18px;padding:0}
+.hint{font-size:12px;color:var(--mut);margin:8px 2px 0;line-height:1.5}
+.file{padding:10px 14px}
+.actions{display:grid;gap:10px;margin-top:20px}
+.btn{padding:14px 18px;border:0;border-radius:16px;font:inherit;font-size:15px;font-weight:700;cursor:pointer;color:#fff;background:linear-gradient(90deg,#7c3aed,#06b6d4);box-shadow:0 10px 30px rgba(124,58,237,.35);transition:.2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.alt{background:var(--in);color:var(--txt);border:1px solid var(--bd);box-shadow:none}
+.note{font-size:12px;color:var(--mut);text-align:center;min-height:16px}
+.prev{position:sticky;top:20px}
+@media (max-width:860px){.prev{position:static}}
+.err{color:#fff;background:#e11d48;padding:10px;border-radius:12px;font-size:12px}
+.empty{padding:26px 10px 10px;color:#9a9ac0;font-size:13px}
+.steps{margin-top:16px;padding:14px 16px;border-radius:16px;background:var(--in);border:1px solid var(--bd);font-size:13px;color:var(--mut);line-height:1.6}.steps b{display:block;color:var(--txt);margin-bottom:4px;font-size:14px}.steps ol{margin:0;padding-left:18px}
+/* profile card (also exported) */
+.pf{--ac:#8b5cf6;width:100%;max-width:400px;margin:0 auto;padding:30px 24px 26px;border-radius:28px;color:#f4f4ff;text-align:center;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:linear-gradient(160deg,rgba(255,255,255,.1),rgba(255,255,255,.03)),#12122b;border:1px solid rgba(255,255,255,.14);box-shadow:0 30px 80px rgba(0,0,0,.45),0 0 0 1px color-mix(in srgb,var(--ac) 25%,transparent)}
+.pf .av{width:96px;height:96px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;font-size:34px;font-weight:800;background:linear-gradient(135deg,var(--ac),#06b6d4);box-shadow:0 0 0 4px rgba(255,255,255,.1),0 12px 30px color-mix(in srgb,var(--ac) 50%,transparent);object-fit:cover}
+.pf h3{margin:0;font-size:26px;font-weight:800;letter-spacing:-.02em;word-break:break-word}
+.pf .hl{margin:4px 0 0;font-weight:600;color:var(--ac);filter:brightness(1.4)}
+.pf .bio{margin:12px 0 0;font-size:14px;line-height:1.6;color:#b9b9d8;white-space:pre-line}
+.pf .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
+.pf .chips a,.pf .chips span{padding:7px 12px;border-radius:99px;font-size:12.5px;font-weight:500;color:#e8e8ff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);text-decoration:none}
+.pf .links{display:grid;gap:10px;margin-top:18px}
+.pf .links a{display:block;padding:13px 16px;border-radius:16px;font-weight:600;font-size:14.5px;color:#fff;text-decoration:none;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);transition:.2s}
+.pf .links a:hover{background:var(--ac);transform:translateY(-2px)}
+.pf .qr{margin:22px auto 0;width:176px;padding:10px;background:#fff;border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.pf .qr.big{width:230px}
+.pf .qr svg{display:block;width:100%;height:auto;border-radius:10px}
+.pf .cap{margin:10px 0 0;font-size:12px;color:#9a9ac0;letter-spacing:.04em;word-break:break-all}
+.pf .ico{font-size:34px;margin-bottom:6px}
+.pf [hidden]{display:none!important}
+.pf .acts{display:grid;gap:10px;margin-top:18px}
+.pf .acts a,.pf .acts button{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;padding:13px 16px;border-radius:16px;font-weight:700;font-size:14.5px;color:#fff;background:linear-gradient(90deg,var(--ac),#06b6d4)}
+.pf .acts button{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16)}
+.pf .tabs{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;padding:5px;margin:22px auto 0;max-width:320px;background:rgba(255,255,255,.07);border-radius:14px}
+.pf .tabs button{all:unset;cursor:pointer;text-align:center;padding:8px;border-radius:10px;font-size:12.5px;font-weight:600;color:#b9b9d8}
+.pf .tabs button.on{background:var(--ac);color:#fff}
+.pf .tabs+.qr{margin-top:14px}
+</style>
+</head>
+<body>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+<div class="wrap">
+
+<div id="v-home">
+  <header>
+    <span class="badge">✦ QR Studio</span>
+    <h1>What do you want to make?</h1>
+    <p>Pick one, fill in a few details, and get a beautiful QR code you can download and share.</p>
+  </header>
+  <div class="home">
+    <button class="opt" data-go="link"><div class="ic" style="background:linear-gradient(135deg,#8b5cf6,#6366f1)">🔗</div><h2>QR from a link</h2><p>Paste any link — website, Instagram, menu, video — and turn it into a QR code.</p><span class="go">Start →</span></button>
+    <button class="opt" data-go="info"><div class="ic" style="background:linear-gradient(135deg,#ec4899,#f59e0b)">👤</div><h2>QR with my info</h2><p>Add your name, contact and links. Get a profile page plus a QR that saves your contact.</p><span class="go">Start →</span></button>
+    <button class="opt" data-go="wifi"><div class="ic" style="background:linear-gradient(135deg,#06b6d4,#10b981)">📶</div><h2>Wi‑Fi sign‑in QR</h2><p>Let guests join your internet by scanning — no typing the password.</p><span class="go">Start →</span></button>
+  </div>
+</div>
+
+<div id="v-link" hidden>
+  <button class="back" data-go="">← All tools</button>
+  <div class="grid">
+    <section class="panel">
+      <h2>🔗 QR from a link</h2><p class="sub">Paste a link and your QR appears instantly.</p>
+      <label for="l-url">Link</label><input id="l-url" placeholder="https://yourwebsite.com" autocomplete="off">
+      <label for="l-title">Title under the QR (optional)</label><input id="l-title" placeholder="My Website">
+      <label>Card color</label><div class="sw" data-sw="link"></div>
+      <label>QR code color</label><div class="sw" data-qc="link"></div>
+      <div class="actions"><button class="btn" data-act="png">⬇ Download PNG</button><div class="note"></div></div>
+    </section>
+    <aside class="prev" id="p-link"></aside>
+  </div>
+</div>
+
+<div id="v-wifi" hidden>
+  <button class="back" data-go="">← All tools</button>
+  <div class="grid">
+    <section class="panel">
+      <h2>📶 Wi‑Fi sign‑in QR</h2><p class="sub">Guests scan and connect — their phone joins automatically.</p>
+      <label for="w-ssid">Network name (SSID)</label><input id="w-ssid" placeholder="Home Wi‑Fi" autocomplete="off">
+      <label for="w-pass">Password</label><input id="w-pass" placeholder="Your Wi‑Fi password" autocomplete="off">
+      <label for="w-enc">Security</label>
+      <select id="w-enc"><option value="WPA">WPA / WPA2 / WPA3 (most common)</option><option value="WEP">WEP (old)</option><option value="nopass">No password (open)</option></select>
+      <label class="chk"><input type="checkbox" id="w-hid"> Hidden network</label>
+      <label>Card color</label><div class="sw" data-sw="wifi"></div>
+      <label>QR code color</label><div class="sw" data-qc="wifi"></div>
+      <div class="actions"><button class="btn" data-act="png">⬇ Download PNG</button><div class="note"></div></div>
+      <p class="hint">Your password is only used in your browser to build the code. Anyone who scans it can see the password, so only share it with people you trust.</p>
+    </section>
+    <aside class="prev" id="p-wifi"></aside>
+  </div>
+</div>
+
+<div id="v-info" hidden>
+  <button class="back" data-go="">← All tools</button>
+  <div class="grid">
+    <section class="panel">
+      <h2>👤 QR with my info</h2><p class="sub">Build your profile page and a QR that saves your contact.</p>
+      <label for="i-name">Full name</label><input id="i-name" placeholder="Alex Morgan" autocomplete="off">
+      <label for="i-headline">Headline</label><input id="i-headline" placeholder="Product Designer · Creator">
+      <label for="i-bio">Short bio</label><textarea id="i-bio" placeholder="A line or two about you…"></textarea>
+      <div class="row">
+        <div><label for="i-email">Email</label><input id="i-email" type="email" placeholder="alex@email.com"></div>
+        <div><label for="i-phone">Phone</label><input id="i-phone" type="tel" placeholder="+1 555 123 4567"></div>
+      </div>
+      <div class="row">
+        <div><label for="i-website">Website</label><input id="i-website" placeholder="alexmorgan.com"></div>
+        <div><label for="i-location">Location</label><input id="i-location" placeholder="Lisbon, Portugal"></div>
+      </div>
+      <label for="i-links">Links — paste one per line</label>
+      <textarea id="i-links" placeholder="Instagram | https://instagram.com/you&#10;https://linkedin.com/in/you"></textarea>
+      <p class="hint">Use “Label | link”, or just paste the link.</p>
+      <label for="i-photo">Photo (optional)</label><input id="i-photo" class="file" type="file" accept="image/*">
+      <label>Accent color</label><div class="sw" data-sw="info"></div>
+      <div class="steps"><b>Want a QR that opens your page?</b><ol><li>Download your profile page below.</li><li>Upload that file to a free host (like Netlify Drop or GitHub Pages) to get a web address.</li><li>Paste the address here to get a page QR you can print.</li></ol></div>
+      <label for="i-page">Your page’s web address (after uploading)</label><input id="i-page" placeholder="https://your-name.netlify.app">
+      <div class="actions"><button class="btn" data-act="html">⬇ Download my profile page (.html)</button><button class="btn alt" data-act="png">⬇ Download contact QR (PNG)</button><button class="btn alt" data-act="pagepng">⬇ Download page QR (PNG)</button><button class="btn alt" data-act="instpng">⬇ Download instant QR (PNG)</button><div class="note"></div></div>
+      <p class="hint">Your downloaded page includes a QR that saves your contact, plus one that opens the page itself once it’s online.</p><p class="hint"><b>Instant QR</b> needs no upload: it packs a short version of your page (name, contact, a few links) into the code itself. It’s a dense code, so print it large. Whether it opens as a page depends on the phone and scanner app, so test it on yours — the uploaded page works everywhere.</p>
+    </section>
+    <aside class="prev" id="p-info"></aside>
+  </div>
+</div>
+
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+const PF_CSS=document.querySelector('style').textContent.split('/* profile card (also exported) */')[1];
+const $=id=>document.getElementById(id);
+const CARD=['#8b5cf6','#06b6d4','#ec4899','#f59e0b','#10b981','#3b82f6'];
+const QC=['#111111','#4c1d95','#0e7490','#9d174d','#047857','#1d4ed8'];
+const S={link:{ac:CARD[0],qc:QC[0]},wifi:{ac:CARD[1],qc:QC[0]},info:{ac:CARD[0],qc:QC[0]},page:{qc:QC[0]}};
+const SVG={};let photo='',dl=null,cur='';
+try{if(window.qrcode&&qrcode.stringToBytesFuncs&&qrcode.stringToBytesFuncs['UTF-8'])qrcode.stringToBytes=qrcode.stringToBytesFuncs['UTF-8'];}catch(e){}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fixUrl=u=>{u=u.trim();return /^https?:\/\//i.test(u)?u:'https://'+u};
+const host=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return u}};
+const vesc=s=>String(s).replace(/\\/g,'\\\\').replace(/\n/g,'\\n').replace(/,/g,'\\,').replace(/;/g,'\\;');
+const wesc=s=>String(s).replace(/([\\;,:"])/g,'\\$1');
+
+function qrSvg(t,lvl,fg){
+  const q=qrcode(0,lvl);q.addData(t);q.make();
+  const n=q.getModuleCount();let p='';
+  for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))p+=`M${c+2} ${r+2}h1v1h-1z`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${n+4} ${n+4}" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="#fff"/><path d="${p}" fill="${fg}"/></svg>`;}
+function safeQr(k,t,lvl,big){
+  SVG[k]='';if(!t)return '';
+  try{SVG[k]=qrSvg(t,lvl,S[k].qc);return `<div class="qr${big?' big':''}">${SVG[k]}</div>`}catch(e){return '<div class="err">Too much text for one QR code — please shorten it.</div>'}}
+
+/* swatches */
+document.querySelectorAll('[data-sw],[data-qc]').forEach(el=>{
+  const isQ=el.hasAttribute('data-qc'),k=el.dataset.sw||el.dataset.qc,list=isQ?QC:CARD;
+  el.innerHTML=list.map((c,i)=>`<button type="button" aria-label="Color ${i+1}" data-c="${c}" style="background:${c}" class="${i?'':'on'}"></button>`).join('');
+  el.onclick=e=>{const b=e.target.closest('button');if(!b)return;S[k][isQ?'qc':'ac']=b.dataset.c;[...el.children].forEach(x=>x.classList.toggle('on',x===b));render(k)};
+});
+
+/* LINK */
+function rLink(){
+  const u=$('l-url').value.trim(),t=$('l-title').value.trim(),url=u?fixUrl(u):'';
+  const q=safeQr('link',url,'M',true);
+  $('p-link').innerHTML=`<div class="pf" style="--ac:${S.link.ac}"><div class="ico">🔗</div><h3>${esc(t||'Scan me')}</h3>`+(url?`<p class="cap">${esc(host(url))}</p>`:'')+(q||'<p class="empty">Paste a link on the left and your QR code shows up here.</p>')+(q?'<p class="cap">Point your camera at the code</p>':'')+'</div>';}
+
+/* WIFI */
+function rWifi(){
+  const s=$('w-ssid').value.trim(),p=$('w-pass').value,e=$('w-enc').value;
+  const t=s?`WIFI:T:${e};S:${wesc(s)};`+(e==='nopass'?'':`P:${wesc(p)};`)+($('w-hid').checked?'H:true;':'')+';':'';
+  const q=safeQr('wifi',t,'M',true);
+  $('p-wifi').innerHTML=`<div class="pf" style="--ac:${S.wifi.ac}"><div class="ico">📶</div><h3>${esc(s||'Join our Wi‑Fi')}</h3><p class="hl">Scan to connect</p>`+(q||'<p class="empty">Enter your network name and password to make the code.</p>')+(q?'<p class="cap">Open your phone camera and tap the banner that appears</p>':'')+'</div>';}
+
+/* INFO */
+function idata(){const g=id=>$('i-'+id).value.trim();
+  const links=g('links').split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{let lab='',u=l;if(l.includes('|')){const p=l.split('|');lab=p.shift().trim();u=p.join('|').trim()}u=fixUrl(u);return{label:lab||host(u),url:u}});
+  return{name:g('name'),headline:g('headline'),bio:g('bio'),email:g('email'),phone:g('phone'),website:g('website'),location:g('location'),links};}
+function vcard(d){
+  if(!d.name&&!d.email&&!d.phone)return '';
+  const v=['BEGIN:VCARD','VERSION:3.0','FN:'+vesc(d.name||'Contact'),'N:'+vesc(d.name||'')+';;;;'];
+  if(d.headline)v.push('TITLE:'+vesc(d.headline));
+  if(d.phone)v.push('TEL;TYPE=CELL:'+d.phone.replace(/[^\d+]/g,''));
+  if(d.email)v.push('EMAIL:'+d.email);
+  const w=d.website?fixUrl(d.website):(d.links[0]?d.links[0].url:'');
+  if(w)v.push('URL:'+w);
+  if(d.location)v.push('ADR;TYPE=HOME:;;'+vesc(d.location)+';;;;');
+  if(d.bio)v.push('NOTE:'+vesc(d.bio.slice(0,140)));
+  v.push('END:VCARD');return v.join('\n');}
+function compactPage(d,lvl){
+  const a=S.info.ac,h=esc;
+  const sty='display:block;margin:10px auto;max-width:320px;padding:13px;border-radius:14px;background:'+a+';color:#fff;text-decoration:none;font-weight:600';
+  let b='<meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>'+h(d.name||'Profile')+'</title><body style="margin:0;padding:32px 18px;font-family:system-ui,sans-serif;background:#10102a;color:#fff;text-align:center"><h1 style="margin:0">'+h(d.name||'Hello')+'</h1>';
+  if(d.headline)b+='<p style="color:'+a+';font-weight:600;margin:6px 0 14px">'+h(d.headline)+'</p>';
+  if(d.bio&&lvl<1)b+='<p style="color:#bbb;line-height:1.5">'+h(d.bio.slice(0,120))+'</p>';
+  const it=[];
+  if(d.phone)it.push(['tel:'+d.phone.replace(/[^\d+]/g,''),'☎ '+d.phone]);
+  if(d.email)it.push(['mailto:'+d.email,'✉ '+d.email]);
+  if(d.website)it.push([fixUrl(d.website),'◎ '+host(fixUrl(d.website))]);
+  if(lvl<2)d.links.slice(0,4).forEach(l=>it.push([l.url,l.label]));
+  it.forEach(i=>{b+='<a style="'+sty+'" href="'+h(i[0])+'">'+h(i[1])+'</a>'});
+  return b;}
+function instQr(d){
+  for(let lvl=0;lvl<3;lvl++){
+    const url='data:text/html;base64,'+btoa(unescape(encodeURIComponent(compactPage(d,lvl))));
+    try{return qrSvg(url,'L',S.page.qc)}catch(e){}
+  }return '';}
+function infoCard(ex){
+  const d=idata(),vc=vcard(d);
+  safeQr('info',vc,'L',false);const qa=SVG.info;
+  const pu=$('i-page').value.trim();let qb='';if(pu){safeQr('page',fixUrl(pu),'M',false);qb=SVG.page}
+  const ini=(d.name||'?').split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase();
+  const chips=[];
+  if(d.email)chips.push(`<a href="mailto:${esc(d.email)}">✉ ${esc(d.email)}</a>`);
+  if(d.phone)chips.push(`<a href="tel:${esc(d.phone.replace(/[^\d+]/g,''))}">☎ ${esc(d.phone)}</a>`);
+  if(d.website)chips.push(`<a href="${esc(fixUrl(d.website))}" target="_blank" rel="noopener">◎ ${esc(host(fixUrl(d.website)))}</a>`);
+  if(d.location)chips.push(`<span>⌖ ${esc(d.location)}</span>`);
+  const fn=(d.name||'contact').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'contact';
+  const acts=vc?`<div class="acts"><a href="${ex?'data:text/vcard;charset=utf-8,'+encodeURIComponent(vc):'#'}" download="${fn}.vcf">Save my contact</a>${ex?'<button id="share" type="button">Share this page</button>':''}</div>`:'';
+  SVG.inst=vc?instQr(d):'';const qi=ex?'':SVG.inst;
+  const tabs=(ex||qb||qi)&&qa?'<div class="tabs"><button type="button" data-k="a" class="on">Save contact</button>'+((ex||qb)?'<button type="button" data-k="b">Open page</button>':'')+(qi?'<button type="button" data-k="c">Instant</button>':'')+'</div>':'';
+  const qrs=qa?`${tabs}<div class="qr" id="qa">${qa}</div><div class="qr" id="qb" hidden>${qb}</div>`+(qi?`<div class="qr big" id="qc" hidden>${qi}</div>`:'')+'<p class="cap">Scan with your phone camera</p>':(vc?'<div class="err">Too much text for one QR code — please shorten your bio.</div>':'');
+  return `<div class="pf" style="--ac:${S.info.ac}">`+
+    (photo?`<img class="av" src="${photo}" alt="">`:`<div class="av">${esc(ini)}</div>`)+
+    `<h3>${esc(d.name||'Your Name')}</h3>`+
+    (d.headline?`<p class="hl">${esc(d.headline)}</p>`:'')+
+    (d.bio?`<p class="bio">${esc(d.bio)}</p>`:'')+
+    (chips.length?`<div class="chips">${chips.join('')}</div>`:'')+
+    acts+
+    (d.links.length?`<div class="links">${d.links.map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('')}</div>`:'')+
+    qrs+`</div>`;}
+function rInfo(){$('p-info').innerHTML=infoCard(false)}
+
+function render(k){({link:rLink,wifi:rWifi,info:rInfo})[k]()}
+
+/* nav */
+function show(){
+  const h=location.hash.slice(1);cur=['link','wifi','info'].includes(h)?h:'';
+  ['home','link','wifi','info'].forEach(v=>$('v-'+v).hidden=(v!==(cur||'home')));
+  if(cur)render(cur);window.scrollTo(0,0);}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)location.hash=b.dataset.go||'';});
+window.addEventListener('hashchange',show);
+document.querySelectorAll('input:not([type=file]),textarea,select').forEach(el=>el.addEventListener('input',()=>cur&&render(cur)));
+$('i-photo').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');const s=Math.min(im.width,im.height);x.drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,256,256);photo=c.toDataURL('image/jpeg',.82);render('info')};im.src=r.result};r.readAsDataURL(f)};
+
+/* downloads */
+(async()=>{try{dl=await claude.use('downloads')}catch(e){dl=null}})();
+const note=m=>{const n=document.querySelector('#v-'+cur+' .note');if(n)n.textContent=m};
+async function save(name,data){
+  if(!dl){note('Downloads aren’t available in this view — open the page in claude.ai.');return}
+  try{await dl.save({filename:name,data});note('Saved ✓')}catch(e){note(e&&e.code==='declined'?'Save cancelled.':'Couldn’t save that file.')}}
+function toPng(svg){return new Promise((res,rej)=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=1024;const x=c.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(im,0,0,1024,1024);c.toBlob(b=>b?res(b):rej(),'image/png')};im.onerror=rej;im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg.replace('<svg ','<svg width="1024" height="1024" '))})}
+function profileDoc(){const d=idata(),a=S.info.ac;
+  const css=`*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:32px 16px;background:#080818;overflow-x:hidden}.bg{position:fixed;inset:-10%;z-index:0;background:radial-gradient(circle at 15% 10%,${a}77,transparent 45%),radial-gradient(circle at 85% 90%,#06b6d466,transparent 45%),radial-gradient(circle at 85% 12%,#ec489944,transparent 40%);animation:dr 14s ease-in-out infinite alternate}@keyframes dr{to{transform:scale(1.12) rotate(3deg)}}main{position:relative;z-index:1;width:100%}.pf{max-width:420px;animation:in .8s ease both}@keyframes in{from{opacity:0;transform:translateY(24px)}}@media (prefers-reduced-motion:reduce){.bg,.pf{animation:none}}`;
+  const js=`(function(){var T=document.querySelectorAll('.tabs button'),A=document.getElementById('qa'),B=document.getElementById('qb');function sh(k){T.forEach(function(b){b.classList.toggle('on',b.dataset.k===k)});document.querySelectorAll('.pf .qr').forEach(function(x){x.hidden=x.id!=='q'+k})}if(T.length){T.forEach(function(b){b.onclick=function(){sh(b.dataset.k)}});if(!B.innerHTML.trim()){try{if(/^https?:/.test(location.href)&&window.qrcode){var q=qrcode(0,'M');q.addData(location.href.split('#')[0]);q.make();var n=q.getModuleCount(),p='';for(var r=0;r<n;r++)for(var c=0;c<n;c++)if(q.isDark(r,c))p+='M'+(c+2)+' '+(r+2)+'h1v1h-1z';B.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+(n+4)+' '+(n+4)+'" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="#fff"/><path d="'+p+'" fill="#111"/></svg>'}}catch(e){}}if(!B.innerHTML.trim())document.querySelector('.tabs').hidden=true;sh('a')}var s=document.getElementById('share');if(s){if(navigator.share){s.onclick=function(){navigator.share({title:document.title,url:location.href.split('#')[0]}).catch(function(){})}}else s.hidden=true}})();`;
+  return `<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080818"><title>${esc(d.name||'My Profile')}</title><style>${PF_CSS}${css}</style></head><body><div class="bg"></div><main>${infoCard(true)}</main><script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"><\/script><script>${js}<\/script></body></html>`;}
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('[data-act]');if(!b||!cur)return;
+  const act=b.dataset.act;
+  if(act==='html'){const d=idata();if(!d.name){note('Add your name first.');return}return save((d.name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'profile')+'.html',profileDoc())}
+  render(cur);
+  if(act==='pagepng'){if(!SVG.page){note('Paste your page’s web address first.');return}try{return save('qr-page.png',await toPng(SVG.page))}catch(err){note('Couldn’t make the PNG.');return}}
+  if(act==='instpng'){if(!SVG.inst){note('Add your name first.');return}try{return save('qr-instant.png',await toPng(SVG.inst))}catch(err){note('Couldn’t make the PNG.');return}}
+  const svg=SVG[cur];if(!svg){note('Fill in the details first.');return}
+  try{save('qr-'+cur+'.png',await toPng(svg))}catch(err){note('Couldn’t make the PNG.')}
+});
+document.addEventListener('click',e=>{const t=e.target.closest('#p-info .tabs button');if(!t)return;const pf=t.closest('.pf');pf.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b===t));pf.querySelectorAll('.qr').forEach(x=>x.hidden=x.id!=='q'+t.dataset.k)});
+show();
+</script>
+</body>
+</html>
