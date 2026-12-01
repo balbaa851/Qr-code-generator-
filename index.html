@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>QR Studio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,7 +14,7 @@
 *{box-sizing:border-box}
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-padding-top:env(safe-area-inset-top,0px);overflow-x:hidden;overscroll-behavior-x:none}
-body{margin:0;min-height:100vh;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--txt);background:linear-gradient(135deg,var(--bg1),var(--bg2));background-attachment:fixed;position:relative;touch-action:pan-y pinch-zoom;overscroll-behavior-x:none}
+body{margin:0;min-height:100vh;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--txt);background:linear-gradient(135deg,var(--bg1),var(--bg2));background-attachment:fixed;position:relative;touch-action:pan-y;overscroll-behavior-x:none}
 .bgwrap{position:fixed;inset:0;overflow:hidden;z-index:0;pointer-events:none}
 .grid>*,.home>*{min-width:0}
 .panel{max-width:100%}
@@ -44,7 +44,7 @@ header p{margin:0 auto;max-width:520px;color:var(--mut);font-size:16px;line-heig
 .panel h2{margin:0 0 4px;font-size:18px;font-weight:700}
 .sub{margin:0 0 6px;font-size:13px;color:var(--mut)}
 label{display:block;font-size:12px;font-weight:600;color:var(--mut);margin:14px 0 6px}
-input,textarea,select{min-width:0;max-width:100%;width:100%;padding:12px 14px;border-radius:14px;border:1px solid var(--bd);background:var(--in);color:var(--txt);font:inherit;font-size:15px;outline:none;transition:.2s}
+input,textarea,select{min-width:0;max-width:100%;width:100%;padding:12px 14px;border-radius:14px;border:1px solid var(--bd);background:var(--in);color:var(--txt);font:inherit;font-size:16px;outline:none;transition:.2s}
 select option{color:#111}
 textarea{resize:vertical;min-height:70px}
 input:focus,textarea:focus,select:focus{border-color:#8b5cf6;box-shadow:0 0 0 4px rgba(139,92,246,.2)}
@@ -305,9 +305,9 @@ async function save(name,data){
   try{await dl.save({filename:name,data});note('Saved ✓')}catch(e){note(e&&e.code==='declined'?'Save cancelled.':'Couldn’t save that file.')}}
 function toPng(svg){return new Promise((res,rej)=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=1024;const x=c.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(im,0,0,1024,1024);c.toBlob(b=>b?res(b):rej(),'image/png')};im.onerror=rej;im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg.replace('<svg ','<svg width="1024" height="1024" '))})}
 function profileDoc(){const d=idata(),a=S.info.ac;
-  const css=`*{box-sizing:border-box}html{overflow-x:hidden}body{margin:0;min-height:100vh;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;padding:32px 16px;background:#080818;touch-action:pan-y pinch-zoom;overscroll-behavior-x:none}.bg{position:fixed;inset:0;z-index:0;background:radial-gradient(circle at 15% 10%,${a}77,transparent 45%),radial-gradient(circle at 85% 90%,#06b6d466,transparent 45%),radial-gradient(circle at 85% 12%,#ec489944,transparent 40%);animation:dr 14s ease-in-out infinite alternate}@keyframes dr{to{opacity:.6}}main{position:relative;z-index:1;width:100%}.pf{max-width:420px;animation:in .8s ease both}@keyframes in{from{opacity:0;transform:translateY(24px)}}@media (prefers-reduced-motion:reduce){.bg,.pf{animation:none}}`;
-  const js=`(function(){var T=document.querySelectorAll('.tabs button'),A=document.getElementById('qa'),B=document.getElementById('qb');function sh(k){T.forEach(function(b){b.classList.toggle('on',b.dataset.k===k)});document.querySelectorAll('.pf .qr').forEach(function(x){x.hidden=x.id!=='q'+k})}if(T.length){T.forEach(function(b){b.onclick=function(){sh(b.dataset.k)}});if(!B.innerHTML.trim()){try{if(/^https?:/.test(location.href)&&window.qrcode){var q=qrcode(0,'M');q.addData(location.href.split('#')[0]);q.make();var n=q.getModuleCount(),p='';for(var r=0;r<n;r++)for(var c=0;c<n;c++)if(q.isDark(r,c))p+='M'+(c+2)+' '+(r+2)+'h1v1h-1z';B.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+(n+4)+' '+(n+4)+'" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="#fff"/><path d="'+p+'" fill="#111"/></svg>'}}catch(e){}}if(!B.innerHTML.trim())document.querySelector('.tabs').hidden=true;sh('a')}var s=document.getElementById('share');if(s){if(navigator.share){s.onclick=function(){navigator.share({title:document.title,url:location.href.split('#')[0]}).catch(function(){})}}else s.hidden=true}})();`;
-  return `<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080818"><title>${esc(d.name||'My Profile')}</title><style>${PF_CSS}${css}</style></head><body><div class="bg"></div><main>${infoCard(true)}</main><script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"><\/script><script>${js}<\/script></body></html>`;}
+  const css=`*{box-sizing:border-box}html{overflow-x:hidden}body{margin:0;min-height:100vh;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;padding:32px 16px;background:#080818;touch-action:pan-y;overscroll-behavior-x:none}.bg{position:fixed;inset:0;z-index:0;background:radial-gradient(circle at 15% 10%,${a}77,transparent 45%),radial-gradient(circle at 85% 90%,#06b6d466,transparent 45%),radial-gradient(circle at 85% 12%,#ec489944,transparent 40%);animation:dr 14s ease-in-out infinite alternate}@keyframes dr{to{opacity:.6}}main{position:relative;z-index:1;width:100%}.pf{max-width:420px;animation:in .8s ease both}@keyframes in{from{opacity:0;transform:translateY(24px)}}@media (prefers-reduced-motion:reduce){.bg,.pf{animation:none}}`;
+  const js=`['gesturestart','gesturechange','gestureend'].forEach(function(t){document.addEventListener(t,function(e){e.preventDefault()})});(function(){var T=document.querySelectorAll('.tabs button'),A=document.getElementById('qa'),B=document.getElementById('qb');function sh(k){T.forEach(function(b){b.classList.toggle('on',b.dataset.k===k)});document.querySelectorAll('.pf .qr').forEach(function(x){x.hidden=x.id!=='q'+k})}if(T.length){T.forEach(function(b){b.onclick=function(){sh(b.dataset.k)}});if(!B.innerHTML.trim()){try{if(/^https?:/.test(location.href)&&window.qrcode){var q=qrcode(0,'M');q.addData(location.href.split('#')[0]);q.make();var n=q.getModuleCount(),p='';for(var r=0;r<n;r++)for(var c=0;c<n;c++)if(q.isDark(r,c))p+='M'+(c+2)+' '+(r+2)+'h1v1h-1z';B.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+(n+4)+' '+(n+4)+'" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="#fff"/><path d="'+p+'" fill="#111"/></svg>'}}catch(e){}}if(!B.innerHTML.trim())document.querySelector('.tabs').hidden=true;sh('a')}var s=document.getElementById('share');if(s){if(navigator.share){s.onclick=function(){navigator.share({title:document.title,url:location.href.split('#')[0]}).catch(function(){})}}else s.hidden=true}})();`;
+  return `<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#080818"><title>${esc(d.name||'My Profile')}</title><style>${PF_CSS}${css}</style></head><body><div class="bg"></div><main>${infoCard(true)}</main><script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"><\/script><script>${js}<\/script></body></html>`;}
 document.addEventListener('click',async e=>{
   const b=e.target.closest('[data-act]');if(!b||!cur)return;
   const act=b.dataset.act;
@@ -318,6 +318,7 @@ document.addEventListener('click',async e=>{
   const svg=SVG[cur];if(!svg){note('Fill in the details first.');return}
   try{save('qr-'+cur+'.png',await toPng(svg))}catch(err){note('Couldn’t make the PNG.')}
 });
+['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault()));
 document.addEventListener('click',e=>{const t=e.target.closest('#p-info .tabs button');if(!t)return;const pf=t.closest('.pf');pf.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b===t));pf.querySelectorAll('.qr').forEach(x=>x.hidden=x.id!=='q'+t.dataset.k)});
 show();
 </script>
